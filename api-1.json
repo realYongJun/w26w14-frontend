@@ -1,0 +1,452 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Hobbies",
+      "description": "취미 관리 API"
+    },
+    {
+      "name": "Auth",
+      "description": "Supabase 인증 API"
+    }
+  ],
+  "paths": {
+    "/api/v1/hobbies/{id}": {
+      "get": {
+        "tags": [
+          "Hobbies"
+        ],
+        "summary": "취미 조회",
+        "operationId": "getHobby",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HobbyResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Hobbies"
+        ],
+        "summary": "취미 수정",
+        "operationId": "updateHobby",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateHobbyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HobbyResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Hobbies"
+        ],
+        "summary": "취미 삭제",
+        "operationId": "deleteHobby",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/v1/hobbies": {
+      "get": {
+        "tags": [
+          "Hobbies"
+        ],
+        "summary": "전체 조회",
+        "operationId": "getAllHobbies",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HobbyResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Hobbies"
+        ],
+        "summary": "취미 등록",
+        "operationId": "createHobby",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHobbyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HobbyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/signup": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "회원가입",
+        "operationId": "signup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Access Token 재발급",
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupabaseTokenResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "로그아웃",
+        "operationId": "logout",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "로그인 (JWT 발급)",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupabaseTokenResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UpdateHobbyRequest": {
+        "type": "object",
+        "description": "취미 수정 요청",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "독서",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "example": "인문학",
+            "minLength": 1
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "example": 5,
+            "maximum": 5,
+            "minimum": 1
+          },
+          "description": {
+            "type": "string",
+            "example": "철학과 정치사상 관련 서적 읽기",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "description",
+          "name"
+        ]
+      },
+      "HobbyResponse": {
+        "type": "object",
+        "description": "취미 응답",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateHobbyRequest": {
+        "type": "object",
+        "description": "취미 생성 요청",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "취미 이름",
+            "example": "통기타",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "description": "취미 분류",
+            "example": "음악",
+            "minLength": 1
+          },
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "description": "평점 (1~5)",
+            "example": 4,
+            "maximum": 5,
+            "minimum": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "취미 설명",
+            "example": "좋아하는 음악을 기타로 연주하기",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "description",
+          "name"
+        ]
+      },
+      "AuthRequest": {
+        "type": "object",
+        "description": "로그인 및 회원가입 요청",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "사용자 이메일",
+            "example": "gsjang@test.com",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "description": "비밀번호 (최소 6자 이상)",
+            "example": "pass123",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "description": "토큰 재발급 요청",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Supabase Refresh Token",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "SupabaseTokenResponse": {
+        "type": "object",
+        "description": "Supabase 토큰 응답",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "refresh_token": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "token_type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
